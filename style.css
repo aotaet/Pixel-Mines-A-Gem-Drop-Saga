@@ -1,0 +1,94 @@
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #ffd700; /* Gold color for the title */
+    text-shadow: 2px 2px #daa520;
+}
+
+.game-info {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(8, 40px);
+    grid-template-rows: repeat(8, 40px);
+    border: 5px solid #8b4513; /* SaddleBrown */
+    background-color: #000000;
+    gap: 1px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    width: 40px;
+    height: 40px;
+    background-color: #333;
+    border: 1px solid #444;
+}
+
+#pieces-container {
+    display: flex;
+    gap: 20px;
+    height: 120px; /* Fixed height to prevent layout shifts */
+    align-items: center;
+}
+
+.piece {
+    display: grid;
+    cursor: grab;
+}
+
+.piece-placeholder {
+    width: 120px; /* Should be roughly the max size of a piece */
+    height: 120px;
+}
+
+/* Styles for individual gem colors */
+.gem-red { background-color: #ff4136; }
+.gem-blue { background-color: #0074d9; }
+.gem-green { background-color: #2ecc40; }
+.gem-yellow { background-color: #ffdc00; }
+.gem-purple { background-color: #b10dc9; }
+
+.gem {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #fff;
+    box-shadow: inset 2px 2px 2px rgba(255, 255, 255, 0.5), inset -2px -2px 2px rgba(0, 0, 0, 0.5);
+}
+
+#game-over-message {
+    text-align: center;
+}
+
+#restart-button {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    padding: 10px 20px;
+    background-color: #ffd700;
+    color: #1a1a1a;
+    border: 2px solid #daa520;
+    cursor: pointer;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cleared {
+    animation: flash 0.3s ease-out;
+}
